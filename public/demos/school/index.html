@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo website for a nursery and primary school in Uganda.">
+<title>School website demo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo-bar">Sample design by Ashelycole. The text and pictures here are placeholders.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><span class="badge" data-initials aria-hidden="true">YS</span><span data-school>Your School Name</span></a>
+  <nav aria-label="Main">
+    <a href="#classes">Classes</a><a href="#fees">Fees</a><a href="#terms">Term dates</a><a href="#visit">Visit us</a>
+    <a class="btn small" href="#apply">Apply</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="tag">Admissions open for Term 1, 2027</p>
+      <h1>A good start, close to home.</h1>
+      <p class="lead"><span data-school>Your School Name</span> is a nursery and primary school in <span data-town>your town</span>. See our classes and fees, then ask for a place on WhatsApp.</p>
+      <p class="actions"><a class="btn" href="#apply">Ask for a place</a><a class="link" href="#fees">See the fees</a></p>
+    </div>
+    <svg viewBox="0 0 560 440" role="img" aria-label="Drawing of a school building beside a lake">
+      <rect width="560" height="440" rx="22" fill="#ffd23f"/>
+      <circle cx="450" cy="92" r="44" fill="#fff6d6"/>
+      <path d="M0 238q90-62 190-26t200-22 170 34v100H0z" fill="#3f8f5b"/>
+      <path d="M0 262h560v34H0z" fill="#4aa3d8"/>
+      <path d="M0 290h560v128a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="#c4572f"/>
+      <path d="M92 190h330v150H92z" fill="#fffdf6"/><path d="M92 300h330v40H92z" fill="#16337f"/>
+      <path d="M70 194l40-58h294l40 58z" fill="#a83a22"/>
+      <g fill="#16337f"><path d="M116 218h58v46h-58zM196 218h58v46h-58zM340 218h58v46h-58z"/><path d="M274 218h48v122h-48z"/></g>
+      <g stroke="#fffdf6" stroke-width="4"><path d="M145 218v46M225 218v46M369 218v46M116 241h58M196 241h58M340 241h58"/></g>
+      <path d="M486 118v240" stroke="#16337f" stroke-width="7"/><path d="M489 122h48l-12 16 12 16h-48z" fill="#d92b2b"/>
+      <g><circle cx="150" cy="342" r="14" fill="#5a3220"/><path d="M132 398l8-40h20l8 40z" fill="#fffdf6"/><circle cx="206" cy="352" r="13" fill="#4a2818"/><path d="M190 402l7-36h18l7 36z" fill="#ffd23f"/><circle cx="386" cy="346" r="14" fill="#5a3220"/><path d="M368 400l8-40h20l8 40z" fill="#fffdf6"/></g>
+      <g stroke="#2b170d" stroke-width="5" stroke-linecap="round"><path d="M143 398v14M157 398v14M200 402v12M212 402v12M379 400v13M393 400v13"/></g>
+    </svg>
+  </section>
+
+  <section id="classes" class="wrap">
+    <h2>Classes</h2>
+    <div class="rows">
+      <div><h3>Nursery</h3><p class="who">Baby, Middle and Top class</p><p>Reading readiness, numbers, songs and play. Say here what a normal morning looks like.</p></div>
+      <div><h3>Lower primary</h3><p class="who">P.1 to P.3</p><p>Reading and writing in English and the local language, with number work every day.</p></div>
+      <div><h3>Upper primary</h3><p class="who">P.4 to P.7</p><p>English, Mathematics, Science and Social Studies, and preparation for PLE.</p></div>
+    </div>
+  </section>
+
+  <section id="fees" class="band"><div class="wrap split">
+    <div><h2>School fees</h2><p>Parents ask about fees first. Putting them here saves calls and visits. You can also show “Call for fees” if you prefer.</p></div>
+    <table><caption class="sr">Fees per term</caption>
+      <thead><tr><th scope="col">Class</th><th scope="col">Day</th><th scope="col">Boarding</th></tr></thead>
+      <tbody><tr><th scope="row">Nursery</th><td>Your fee</td><td>Not offered</td></tr><tr><th scope="row">P.1 to P.3</th><td>Your fee</td><td>Your fee</td></tr><tr><th scope="row">P.4 to P.7</th><td>Your fee</td><td>Your fee</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="terms" class="wrap split">
+    <div><h2>Term dates</h2><p>Change these once and every parent sees the same dates.</p></div>
+    <dl><div><dt>Term 1 opens</dt><dd>1 February 2027</dd></div><div><dt>Visiting day</dt><dd>Your date</dd></div><div><dt>Term 1 closes</dt><dd>Your date</dd></div></dl>
+  </section>
+
+  <section id="apply" class="apply"><div class="wrap split">
+    <div><h2>Ask for a place</h2><p>Fill this in and WhatsApp opens with your message ready to send to the school office.</p><p class="note">In this demo the message goes to Ashelycole, who made this sample.</p></div>
+    <form id="form">
+      <label for="parent">Your name</label><input id="parent" name="parent" autocomplete="name" required>
+      <label for="child">Child’s age</label><input id="child" name="child" inputmode="numeric" required>
+      <label for="cls">Class</label>
+      <select id="cls" name="cls"><option>Baby class</option><option>Middle class</option><option>Top class</option><option>P.1</option><option>P.2</option><option>P.3</option><option>P.4</option><option>P.5</option><option>P.6</option><option>P.7</option></select>
+      <button class="btn" type="submit">Open WhatsApp</button>
+    </form></div>
+  </section>
+
+  <section id="visit" class="wrap split">
+    <div><h2>Visit us</h2><p>Your road and landmark, <span data-town>your town</span>.<br>A Google Maps pin goes here so parents can get directions.</p></div>
+    <dl><div><dt>Office hours</dt><dd>Your hours</dd></div><div><dt>Phone</dt><dd>Your number</dd></div><div><dt>Email</dt><dd>Your email</dd></div></dl>
+  </section>
+</main>
+<footer><p>Sample school website by Ashelycole · WhatsApp 0767 024 153</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
