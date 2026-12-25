@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Count</title>
+<meta name="claude:search" content="Night Count, a nightly takings check for small hotels, guest houses and restaurants in Uganda. Staff tap the rooms sold, enter food sales and the money counted, and see any gap, the local hotel tax and sales without an EFRIS receipt. The owner gets a WhatsApp summary. It looks like a carbon-copy receipt book in yellow, pink and blue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Hanken+Grotesk:wght@400;500;700&family=Rokkitt:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--y:light-dark(#ffd94a,#3a2f00);--p:light-dark(#f9b4c3,#4a1c29);--bg:light-dark(#fff,#14131a);--ink:light-dark(#191a3a,#f4f1e6);--b:light-dark(#1f2fa8,#aab6ff);--on:light-dark(#fff,#14131a);--line:light-dark(#191a3a55,#f4f1e655)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rokkitt,Rockwell,Georgia,serif;font-weight:800;line-height:1.05;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,46px);margin:0}h2{font-size:27px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}.in{max-width:1120px;margin:auto}.y{background:var(--y)}.pk{background:var(--p)}
+.top{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button,.file{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:2px solid var(--b);border-radius:4px;background:transparent;color:var(--b);font:700 16px "Hanken Grotesk",Arial,sans-serif;cursor:pointer}
+button.on,button.go{background:var(--b);color:var(--on)}:focus-visible{outline:3px solid var(--b);outline-offset:2px}.file:focus-within{outline:3px solid var(--b);outline-offset:2px}
+.y button,.y .file{border-color:var(--ink);color:var(--ink)}.y button.on{background:var(--ink);color:var(--y)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:0 0 30px}
+.room button{width:100%;flex-direction:column;min-height:66px;border-color:var(--line);color:var(--ink);line-height:1.2}.room button small{font-weight:400;font-size:14px}.room button.on{background:var(--b);border-color:var(--b);color:var(--on)}.room input{margin-top:5px}
+label{display:block;font-weight:500}label small{display:block;font-weight:400;font-size:14px}
+input{width:100%;min-height:46px;padding:8px 12px;margin-top:4px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:16px "Hanken Grotesk",Arial,sans-serif}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:30px;align-items:end}
+.slip{background:#fff;color:#191a3a;font:16px/1.5 "Courier Prime","Courier New",monospace;padding:26px 22px;box-shadow:-10px 10px 0 var(--p),0 0 0 1px #191a3a22;position:sticky;top:16px}
+.slip b.n{display:block;text-align:center;font:800 24px/1.1 Rokkitt,Georgia,serif;overflow-wrap:anywhere}.slip .d{text-align:center;border-bottom:2px dashed #191a3a55;padding-bottom:10px;margin:4px 0 10px}
+.r{display:flex;justify-content:space-between;gap:12px}.r span:last-child{white-space:nowrap}.r.t{font-weight:700;border-top:2px solid;margin-top:6px;padding-top:6px}
+.gap{margin:16px 0;padding:14px;border:3px solid;font-weight:700;text-align:center;font-size:19px}.gap.bad{color:#b3162a}.gap.ok{color:#17663a}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.msg{min-height:1.6em;margin:12px 0 0;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 30px;margin:0 0 8px}.nums b{display:block;font:800 clamp(28px,3.6vw,40px)/1.1 Rokkitt,Georgia,serif}
+.night{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 18px;align-items:center;width:100%;min-height:60px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font-weight:400;padding:10px 4px}.night b.bad{color:light-dark(#b3162a,#ff9aa8)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-bottom:10px;align-items:end}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.slip{position:static;margin-left:10px}}
+@media(max-width:480px){.night{grid-template-columns:minmax(0,1fr) auto}.night span:nth-child(2){grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<header class="band y"><div class="in top"><div><h1>Night Count</h1><span id="place"></span></div><div class="tabs" id="tabs"><button data-t="now" class="on">Tonight</button><button data-t="past">Past nights</button><button data-t="set">Rooms and settings</button></div></div></header>
+<main>
+<section id="now" class="band"><div class="in two"><div>
+<div class="flds"><label>Night of<input type="date" id="date"></label><label>Counted by<input id="by" autocomplete="off"></label></div>
+<h2>Which rooms were sold?</h2><div class="rooms" id="rooms"></div>
+<h2>Other sales</h2><div class="flds"><label>Food and drinks sold<input inputmode="numeric" id="food"></label><label>Old bills paid tonight<input inputmode="numeric" id="old"></label></div>
+<h2>Where did the money go?</h2><div class="flds"><label>Cash counted<small>Leave out the change you keep in the drawer</small><input inputmode="numeric" id="cash"></label><label>Mobile money received<small>Check it on the business line</small><input inputmode="numeric" id="momo"></label><label>Card or bank<input inputmode="numeric" id="card"></label><label>Paid out from takings<input inputmode="numeric" id="out"></label><label>Not paid yet<input inputmode="numeric" id="owe"></label></div>
+<h2>EFRIS receipts</h2><div class="flds"><label>Total on tonight's EFRIS receipts<input inputmode="numeric" id="efris"></label><label>Note for the owner<input id="note" autocomplete="off"></label></div>
+</div><div><div class="slip" aria-live="polite"><b class="n" id="sn"></b><div class="d" id="sd"></div><div id="sl"></div></div>
+<div class="acts"><button class="go" id="save">Save this night</button><button id="wa">Send to owner on WhatsApp</button><button id="clear">Clear the form</button></div><p class="msg" id="m1" role="status"></p></div></div></section>
+<section id="past" hidden><div class="band pk"><div class="in"><h2 id="ph">Last 30 nights</h2><div class="nums" id="nums"></div></div></div><div class="band"><div class="in"><div id="list"></div><div class="acts"><button id="csv">Download as a spreadsheet</button><button id="bak">Save a backup</button><label class="file">Restore a backup<input type="file" id="res" accept=".json" style="position:absolute;opacity:0;width:1px;min-height:0;padding:0"></label></div><p class="msg" id="m2" role="status"></p></div></div></section>
+<section id="set" class="band" hidden><div class="in"><div class="flds"><label>Name of the business<input id="nm"></label><label>Owner's WhatsApp number<input id="own" inputmode="tel" placeholder="07xx xxx xxx"></label></div>
+<h2>Rooms and usual prices</h2><p>Leave this empty if you only sell food and drinks.</p><div id="rs"></div><div class="acts"><button id="add">Add a room</button><button class="go" id="sset">Save settings</button></div><p class="msg" id="m3" role="status"></p>
+<h2 style="margin-top:36px">How the hotel tax is worked out</h2><p>For each room sold, KCCA lists 500 shillings below a 10,000 room price, 1,000 up to 50,000, and 2,000 above that. Four- and five-star hotels pay US$2 instead. Confirm the current rate with your own council.</p></div></section>
+</main><footer class="band y"><div class="in" id="foot"></div></footer>
+<script>{
+const DEMO=true,K='nightcount1',$=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('en-US'),v=x=>+String(x).replace(/[^\d]/g,'')||0;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const night=(k=0)=>{const d=new Date();if(d.getHours()<12)d.setDate(d.getDate()-1);d.setDate(d.getDate()-k);return iso(d)};
+const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const M=['food','old','cash','momo','card','out','owe','efris'];
+let S={name:'My guest house',owner:'',rooms:[1,2,3,4,5,6].map(i=>({n:'Room '+i,p:80000})),nights:{}},canSave=true;
+const tax=p=>p>50000?2000:p>=10000?1000:p>0?500:0;
+const calc=e=>{const r=e.rooms.reduce((a,x)=>a+x.p,0),sales=r+e.food,exp=sales+e.old-e.out-e.owe,got=e.cash+e.momo+e.card;return{r,sales,exp,got,gap:got-exp,tax:e.rooms.reduce((a,x)=>a+tax(x.p),0),no:Math.max(0,sales-e.efris)}};
+if(DEMO){S.name='Sample Guest House';S.rooms=[60000,60000,80000,80000,80000,120000,120000,45000].map((p,i)=>({n:'Room '+(i+1),p}));
+for(let k=0;k<12;k++){const rooms=S.rooms.filter((_,i)=>(i*3+k*5)%7<4).map(x=>({...x})),r=rooms.reduce((a,x)=>a+x.p,0),food=90000+(k*37%9)*15000,out=k%3?20000:0,momo=Math.round(r*.4/1000)*1000,short=k==0?60000:k==4?80000:k==9?15000:0;S.nights[night(k)]={by:k%2?'Grace':'Peter',note:'',rooms,food,old:0,out,owe:0,momo,card:0,cash:r+food-out-momo-short,efris:k%4==0?r:r+food}}}
+else try{const t=localStorage.getItem(K);if(t)S=JSON.parse(t);localStorage.setItem(K+'t','1');localStorage.removeItem(K+'t')}catch(e){canSave=false}
+const keep=()=>{if(DEMO)return true;try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}};
+let pick={};
+const read=()=>{const e={by:$('by').value.trim(),note:$('note').value.trim(),rooms:Object.entries(pick).map(([n,p])=>({n,p}))};M.forEach(k=>e[k]=v($(k).value));return e};
+const line=(a,b,c)=>{const r=el('div','r'+(c?' t':''));r.append(el('span','',a),el('span','',b));return r};
+const say=g=>g<0?'Short by '+n(-g):g>0?'Over by '+n(g):'Money matches';
+const slip=()=>{const e=read(),c=calc(e),s=$('sl');$('sn').textContent=S.name;$('sd').textContent=$('date').value?nice($('date').value):'Choose a date';
+s.replaceChildren(line(e.rooms.length+' rooms',n(c.r)),line('Food and drinks',n(e.food)),line('Total sales',n(c.sales),1),line('Old bills paid','+'+n(e.old)),line('Paid out','-'+n(e.out)),line('Not paid yet','-'+n(e.owe)),line('Should be there',n(c.exp),1),line('Counted',n(c.got)));
+s.append(el('div','gap '+(c.gap<0?'bad':'ok'),say(c.gap)),line('Hotel tax to set aside',n(c.tax)),line('Sales without EFRIS',n(c.no)))};
+const drawRooms=()=>{const b=$('rooms');b.replaceChildren();const all=[...S.rooms];Object.entries(pick).forEach(([k,p])=>{if(!all.some(x=>x.n==k))all.push({n:k,p})});if(!all.length)b.append(el('p','','No rooms added.'));
+all.forEach((r,i)=>{const w=el('div','room'),bt=el('button',r.n in pick?'on':'',r.n);bt.id='rm'+i;bt.setAttribute('aria-pressed',r.n in pick);bt.append(el('small','',n(r.p)));bt.onclick=()=>{if(r.n in pick)delete pick[r.n];else pick[r.n]=r.p;drawRooms();slip();$('rm'+i).focus()};w.append(bt);
+if(r.n in pick){const q=el('input');q.id='rp'+i;q.inputMode='numeric';q.value=n(pick[r.n]);q.setAttribute('aria-label','Price charged for '+r.n);q.oninput=()=>{pick[r.n]=v(q.value);slip()};q.onblur=()=>q.value=n(v(q.value));w.append(q)}b.append(w)})};
+const load=d=>{const e=S.nights[d];pick={};$('date').value=d;$('by').value=e?e.by:'';$('note').value=e?e.note:'';M.forEach(k=>$(k).value=e&&e[k]?n(e[k]):'');if(e)e.rooms.forEach(r=>pick[r.n]=r.p);drawRooms();slip()};
+const tab=t=>{['now','past','set'].forEach(x=>$(x).hidden=x!=t);document.querySelectorAll('#tabs button').forEach(b=>b.className=b.dataset.t==t?'on':'');if(t=='past')past();if(t=='set')setts();scrollTo(0,0)};
+const past=()=>{const from=night(29),ds=Object.keys(S.nights).sort().reverse(),rec=ds.filter(d=>d>=from),c=rec.map(d=>calc(S.nights[d])),sum=f=>c.reduce((a,x)=>a+f(x),0);
+$('nums').replaceChildren(...[['Sales',n(sum(x=>x.sales))],['Money short',n(sum(x=>Math.max(0,-x.gap)))],['Nights short',c.filter(x=>x.gap<0).length+' of '+c.length],['Hotel tax to set aside',n(sum(x=>x.tax))],['Sales without EFRIS',n(sum(x=>x.no))]].map(([a,b])=>{const d=el('div','',a);d.prepend(el('b','',b));return d}));
+const l=$('list');l.replaceChildren();if(!ds.length)l.append(el('p','','No nights saved yet. Count tonight first and it will appear here.'));
+ds.forEach(d=>{const e=S.nights[d],x=calc(e),b=el('button','night');b.append(el('b','',nice(d)),el('span','',e.rooms.length+' rooms, '+n(x.sales)+' sales'+(e.by?', counted by '+e.by:'')),el('b',x.gap<0?'bad':'',say(x.gap)));b.onclick=()=>{load(d);tab('now')};l.append(b)})};
+let ed=[];const setts=()=>{$('nm').value=S.name;$('own').value=S.owner;ed=S.rooms.map(x=>({...x}));drawSet()};
+const drawSet=()=>{const b=$('rs');b.replaceChildren();ed.forEach((r,i)=>{const w=el('div','set'),a=el('label','','Room'),c=el('label','','Usual price'),x=el('input'),y=el('input'),z=el('button','','Remove');x.value=r.n;y.value=n(r.p);y.inputMode='numeric';x.id='sn'+i;y.id='sp'+i;x.oninput=()=>r.n=x.value;y.oninput=()=>r.p=v(y.value);z.onclick=()=>{ed.splice(i,1);drawSet()};a.append(x);c.append(y);w.append(a,c,z);b.append(w)})};
+const dl=async(name,type,txt)=>{try{const c=window.claude&&await window.claude.use('downloads');if(c){await c.save({filename:name,data:new Blob([txt],{type})});return true}if(window.claude)return false}catch(e){return false}const a=el('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true};
+const store=()=>{const d=$('date').value;if(!d){$('m1').textContent='Choose the date first.';return false}const e=read();if(!e.rooms.length&&!e.food&&!e.old&&!e.cash&&!e.momo&&!e.card){$('m1').textContent='Enter the sales and money counted first.';return false}S.nights[d]=e;if(!keep()){$('m1').textContent='This phone would not save it. Send it on WhatsApp so it is not lost.';return true}$('m1').textContent=DEMO?'Saved in this sample until you close it.':'Saved on this device.';return true};
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t)tab(t)};$('date').onchange=()=>{const d=$('date').value;if(S.nights[d])load(d);slip()};M.forEach(k=>{$(k).oninput=slip;$(k).onblur=()=>{if($(k).value)$(k).value=n(v($(k).value))}});
+$('save').onclick=store;$('clear').onclick=()=>{const d=$('date').value;pick={};M.concat('by','note').forEach(k=>$(k).value='');$('date').value=d;drawRooms();slip();$('m1').textContent='Form cleared. Saved nights are not changed.'};
+$('wa').onclick=()=>{if(!store())return;const e=read(),c=calc(e),t=[S.name+', '+nice($('date').value),e.rooms.length+' rooms: '+n(c.r),'Food and drinks: '+n(e.food),'Total sales: '+n(c.sales),'Should be there: '+n(c.exp),'Counted: '+n(c.got)+' (cash '+n(e.cash)+', mobile money '+n(e.momo)+', card or bank '+n(e.card)+')',say(c.gap).toUpperCase(),'Not paid yet: '+n(e.owe),'Hotel tax: '+n(c.tax),'Without EFRIS: '+n(c.no),e.by?'Counted by '+e.by:'',e.note?'Note: '+e.note:''].filter(Boolean).join('\n');let p=S.owner.replace(/\D/g,'');if(p[0]=='0')p='256'+p.slice(1);window.open('https://wa.me/'+p+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('add').onclick=()=>{ed.push({n:'Room '+(ed.length+1),p:ed.length?ed[ed.length-1].p:50000});drawSet()};
+$('sset').onclick=()=>{const r=ed.map(x=>({n:x.n.trim(),p:x.p})).filter(x=>x.n);if(new Set(r.map(x=>x.n)).size<r.length){$('m3').textContent='Two rooms have the same name. Change one of them.';return}S.name=$('nm').value.trim()||'My business';S.owner=$('own').value.trim();S.rooms=r;$('place').textContent=S.name;drawRooms();slip();$('m3').textContent=keep()?'Settings saved.':'This phone would not save the settings.'};
+$('csv').onclick=async()=>{const q=x=>{x=String(x);if(/^[=+\-@]/.test(x)&&isNaN(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},rows=[['Night','Rooms','Room sales','Food and drinks','Total sales','Old bills paid','Paid out','Not paid yet','Cash','Mobile money','Card or bank','Gap','Hotel tax','Without EFRIS','Counted by','Note']];Object.keys(S.nights).sort().forEach(d=>{const e=S.nights[d],c=calc(e);rows.push([d,e.rooms.length,c.r,e.food,c.sales,e.old,e.out,e.owe,e.cash,e.momo,e.card,c.gap,c.tax,c.no,e.by,e.note])});$('m2').textContent=await dl('night-count.csv','text/csv',rows.map(r=>r.map(q).join(',')).join('\r\n'))?'':'The file was not saved.'};
+$('bak').onclick=async()=>{$('m2').textContent=await dl('night-count-backup.json','application/json',JSON.stringify(S))?'':'The file was not saved.'};
+$('res').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text()),num=a=>typeof a=='number'&&isFinite(a),rm=a=>Array.isArray(a)&&a.every(r=>r&&typeof r.n=='string'&&num(r.p));if(typeof x.name!='string'||typeof x.owner!='string'||!rm(x.rooms)||!x.nights||!Object.entries(x.nights).every(([d,q])=>/^\d{4}-\d\d-\d\d$/.test(d)&&q&&typeof q.by=='string'&&typeof q.note=='string'&&rm(q.rooms)&&M.every(k=>num(q[k]))))throw 0;const add=Object.keys(x.nights).length;S={name:x.name,owner:x.owner,rooms:x.rooms,nights:{...S.nights,...x.nights}};keep();$('place').textContent=S.name;load(night());past();$('m2').textContent=add+(add==1?' night':' nights')+' restored.'}catch(_){$('m2').textContent='That file is not a Night Count backup. Nothing was changed.'}e.target.value=''};
+$('place').textContent=S.name;$('foot').textContent=DEMO?'This sample uses made-up names and figures. Nothing you enter is kept after you close it.':canSave?'Records stay on this device only. Save a backup every week. Night Count does not issue EFRIS receipts.':'This browser is blocking saving. Open the page in Chrome before you use it.';
+load(night());
+}</script></body></html>
